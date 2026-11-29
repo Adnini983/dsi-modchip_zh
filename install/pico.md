@@ -1,55 +1,48 @@
-# Modchip soldering guide: Raspberry Pico
+# 改装芯片焊接指南：Raspberry Pico
 
-## Preparation
+## 准备工作
 
-Pick *one of* the following two options:
+在以下两种方案中*任选其一*：
 
-* Disconnect the WiFi module from your console and ***never*** reconnect it as
-  long as the Pico is installed. Connect your SPI flash chip to the
-  corresponding pins of your RP2040 board.
-* Desolder the SPI EEPROM from your console's WiFi module and replace it with
-  the one used in this guide.
+* 断开主机上的 WiFi 模块，并且在安装 Pico 期间***绝对不要***重新接上。将你的 SPI 闪存芯片
+  连接到 RP2040 板子上对应的引脚。
+* 从主机的 WiFi 模块上拆下 SPI EEPROM，换成本指南所用的那一颗。
 
 > [!IMPORTANT]
-> When picking the second option, make sure that your SPI flash chip has the
-> same pinout as the one on the WiFi module!
+> 选择第二种方案时，务必确认你的 SPI 闪存芯片与 WiFi 模块上那颗的引脚定义完全一致！
 
-Then do the following:
+然后执行以下操作：
 
-1. Cut two 5cm insulated wires from your spool of insulated wire
-2. Strip both ends of both wires
-3. Solder one end of one wire to pin `GP21` of the Pico
-4. Solder one end of *the other wire* to the `GND` pin of the Pico *closest to
-   GP21*.
-   * For better results, twist these wires in a twisted pair/"spiral" pattern,
-     without loosing track of which wire is which.
-6. Connect pin `GP0` and a ground pin to your USB-UART converter.
+1. 从绝缘线轴上剪下两段 5 cm 长的绝缘导线
+2. 剥去两根导线两端的绝缘层
+3. 将其中一根导线的一端焊到 Pico 的 `GP21` 引脚
+4. 将*另一根导线*的一端焊到 Pico 上*最靠近 GP21* 的 `GND` 引脚
+   * 为了获得更好的效果，可以把这两根导线按双绞线/“螺旋”方式绞在一起，但注意不要搞混
+     哪根是哪根。
+5. 将 `GP0` 引脚和一个地引脚连接到你的 USB-UART 转换器。
 
-## Soldering the Pico
+## 焊接 Pico
 
-Connect the following pins with testpoints on the DSi or DSi XL motherboard.
-Use regular insulated wire here.
+按下表将各引脚连接到 DSi 或 DSi XL 主板上的测试点。这里请使用普通的绝缘导线。
 
 > [!WARNING]
-> ***NOTE***: the table contains logical pin numbers (i.e. GP*xx* numbers),
-> ***not*** physical pin numbers!
+> ***注意***：表中的引脚号是逻辑引脚号（即 GP*xx* 编号），***不是***物理引脚号！
 
-| Pico | SPI flash | DSi mobo | DSi XL mobo | Comment |
+| Pico | SPI 闪存 | DSi 主板 | DSi XL 主板 | 说明 |
 |:---- |:--------- |:-------- |:----------- |:------- |
-| 3V3  | VDD / VCC | V33 / V3 | TP13        | Power   |
-| GND  | VSS / GND | GND      | TP5         | Ground  |
-| 3V3  | #WP       | *(N/A)*  | *(N/A)*     | write-protect |
-| 28   | SCLK      | SCK / SK | TP73        | SPI clock |
-| 27   | COPI / MOSI | MOSI   | TP69        | SPI controller-to-peripheral data |
-| 7    | nCS       | CS2 / C2 | TP79        | SPI chip select (CS) |
-| 22   |           | RESET / RST | TP85     | DSi reset |
-| 0    |           | *(N/A)*  | *(N/A)*     | UART TX, to USB-UART adapter |
+| 3V3  | VDD / VCC | V33 / V3 | TP13        | 电源   |
+| GND  | VSS / GND | GND      | TP5         | 地  |
+| 3V3  | #WP       | *(N/A)*  | *(N/A)*     | 写保护 |
+| 28   | SCLK      | SCK / SK | TP73        | SPI 时钟 |
+| 27   | COPI / MOSI | MOSI   | TP69        | SPI 主设备→从设备数据 |
+| 7    | nCS       | CS2 / C2 | TP79        | SPI 片选（CS） |
+| 22   |           | RESET / RST | TP85     | DSi 复位 |
+| 0    |           | *(N/A)*  | *(N/A)*     | UART TX，接 USB-UART 适配器 |
 
-## Next
+## 下一步
 
-Return to [soldering the glitching MOSFET](../install.md#soldering-the-glitching-mosfet).
+返回[焊接 glitch 控制 MOSFET](../install.md#焊接-glitch-控制-mosfet)。
 
-After having finished the parameter training and having verified the modchip
-exploit is working as it should, you may optionally trim the Raspberry Pico
-[as shown in the Picofly guide](https://gbatemp.net/download/a-definitive-picofly-install-guide.37968/).
-
+在完成参数训练、并确认改装芯片漏洞按预期工作之后，你也可以选择按
+[Picofly 指南中的做法](https://gbatemp.net/download/a-definitive-picofly-install-guide.37968/)
+把 Raspberry Pico 裁剪到更小。

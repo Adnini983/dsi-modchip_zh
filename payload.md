@@ -1,59 +1,55 @@
-# DSi modchip payload
+# DSi 改装芯片 payload
 
-Once you have flashed the firmware, the next step is to compile and flash the
-exploit payload.
+烧录好固件之后，下一步是编译并烧录漏洞 payload。
 
-## Prerequisites
+## 前置要求
 
-* A GCC ARM toolchain (GNU or Linaro `arm-none-eabi-gcc`, devkitARM, Wonderful `toolchain-gcc-arm-none-eabi`, ...)
-* A native C compiler
+* GCC ARM 工具链（GNU 或 Linaro 的 `arm-none-eabi-gcc`、devkitARM、Wonderful 的
+  `toolchain-gcc-arm-none-eabi` 等）
+* 本机 C 编译器
 * Meson
 * Python 3
 * Make
-* If using a purpose-built modchip: `dfu-util` or a different DFU flashing utility
-* If using a DIY modchip: `flashrom` and an external programmer (e.g. FTDI
-  FT2232 adapter, or a Pico using [pico-serprog](https://github.com/stacksmashing/pico-serprog)).
+* 使用专用型改装芯片时：`dfu-util` 或其他 DFU 烧录工具
+* 使用 DIY 改装芯片时：`flashrom` 及外部编程器（例如 FTDI FT2232 适配器，或使用
+  [pico-serprog](https://github.com/stacksmashing/pico-serprog) 的 Pico）。
 
-## Instructions
+## 操作步骤
 
-### Compiling
+### 编译
 
-1. Get the source code of the [exploit payload](https://github.com/dsi-modchip/payload)
-  * Do a recursive clone, the submodules are needed
-2. Run `make`
+1. 获取[漏洞 payload](https://github.com/dsi-modchip/payload) 的源代码
+  * 使用递归克隆，因为需要其中的子模块
+2. 运行 `make`
 
-### Flashing - purpose-built modchip
+### 烧录——专用型改装芯片
 
-If you use `dfu-util`: just run `make dfu`.
+如果你使用 `dfu-util`：直接运行 `make dfu`。
 
-If you don't have `dfu-util`: go to the `build` directory inside the exploit
-payload source code folder. It should contain a file called `payload.bin`. Flash
-this file using your DFU flashing program of choice.
+如果你没有 `dfu-util`：进入漏洞 payload 源码目录下的 `build` 目录，里面应该有一个名为
+`payload.bin` 的文件。用你选择的 DFU 烧录程序烧录这个文件。
 
-### Flashing - DIY modchip
+### 烧录——DIY 改装芯片
 
-With a DIY modchip, two options are possible:
-* Use an external SPI flash programmer, using `flashrom`.
-* Use an external SPI flash programmer using another program. You're on your
-  own for that.
+使用 DIY 改装芯片时，有两种方案：
+* 使用外部 SPI 闪存编程器，配合 `flashrom`。
+* 使用其他程序操作外部 SPI 闪存编程器。这部分需要你自己摸索。
 
-For the first option: after connecting the external programmer, run the
-following command: `FLASHROM_PRGM=<flashrom programmer setting> make flash`.
-Consult the [flashrom documentation](https://www.flashrom.org/) and maybe their
-[old wiki](https://wiki.flashrom.org/Flashrom) on what to fill in for the
-`<flashrom programmer setting>`. This depends on which external programmer you
-are using.
-* For an FTDI dongle, using Linux, use:
-  `FLASHROM_PRGM=ft2232_spi:type=<model>,port=<interface>`. `<model>` is
-  `2232H`, `4232H`, `232H`, etc. `<interface>` is `/dev/ttyUSBx` for some value
-  of `x`.
-* For pico-serprog, using Linux, use:
-  `FLASHROM_PRGM=serprog:dev=/dev/ttyACMx:115200` for some value of `x`.
+第一种方案：连接好外部编程器后，运行以下命令：
+`FLASHROM_PRGM=<flashrom programmer setting> make flash`。
+其中 `<flashrom programmer setting>` 该填什么，请查阅
+[flashrom 文档](https://www.flashrom.org/)，也许还可以看看他们的
+[旧 wiki](https://wiki.flashrom.org/Flashrom)。这取决于你使用的外部编程器。
+* 在 Linux 下使用 FTDI 转接器时，填：
+  `FLASHROM_PRGM=ft2232_spi:type=<model>,port=<interface>`。`<model>` 为
+  `2232H`、`4232H`、`232H` 等；`<interface>` 为 `/dev/ttyUSBx`（x 取某个值）。
+* 在 Linux 下使用 pico-serprog 时，填：
+  `FLASHROM_PRGM=serprog:dev=/dev/ttyACMx:115200`（x 取某个值）。
 
 > [!TIP]
-> A method of flashing the SPI memory directly using the modchip RP2040 is
-> planned. This will make this step as easy as for the purpose-built modchip.
+> 计划提供一种直接通过改装芯片上的 RP2040 烧录 SPI 存储器的方法。届时这一步将变得和
+> 专用型改装芯片一样简单。
 
-## Next
+## 下一步
 
-Continue to [Installing the modchip](./install.md).
+继续阅读[安装改装芯片](./install.md)。

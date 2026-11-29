@@ -1,83 +1,75 @@
-# DSi modchip components
+# DSi 改装芯片元件
 
-Two types of modchips exist: purpose-built ones, and DIY ones.
+改装芯片分为两类：专用型（purpose-built）与 DIY 型。
 
-In either case, a good surface-mount soldering station will be needed --- see
-for example the [Picofly guide](https://gbatemp.net/download/a-definitive-picofly-install-guide.37968/)
-on what might be necessary. A DSi modchip is slightly easier to install, though.
+无论哪一种，都需要一台好用的表面贴装焊接台——例如可以参考
+[Picofly 指南](https://gbatemp.net/download/a-definitive-picofly-install-guide.37968/)
+了解可能需要哪些设备。不过 DSi 改装芯片的安装要稍微容易一些。
 
-## Purpose-built modchip
+## 专用型改装芯片
 
-A purpose-built modchip has a "WiFi interposer" form-factor which can be
-plugged into the DSi's [WiFi module](https://dsibrew.org/wiki/WiFi_Module)
-connector.
+专用型改装芯片采用“WiFi 转接板（interposer）”外形，可以直接插到 DSi 的
+[WiFi 模块](https://dsibrew.org/wiki/WiFi_Module) 连接器上。
 
-These modchips are currently still in the prototyping stage, and are not
-publicly available.
+这些改装芯片目前仍处于原型阶段，尚未公开发售。
 
-![Photo of a purpose-built modchip. It's a small PCB of about 3 by 6
-cm.](img/modchip-photo-600px.jpg)
+![专用型改装芯片的照片。它是一块约 3×6 厘米的小型 PCB。](img/modchip-photo-600px.jpg)
 
-### Component list
+### 元件清单
 
-You will need:
+你需要：
 
-* A purpose-built modchip
-* An Infineon IRFHS8342 MOSFET
-* Thin insulated copper wire
-* Very thin enamel wire
-* Kapton tape and glue
-* A USB-UART converter
+* 一块专用型改装芯片
+* 一颗 Infineon IRFHS8342 MOSFET
+* 细的绝缘铜线
+* 极细的漆包线
+* Kapton 胶带和胶水
+* 一个 USB-UART 转换器
 
-The IRFHS8342 is available from many wholesale electronics stores (like
-Digikey, Farnell, Mouser, Arrow, ...), and is the same MOSFET as used in the
-Picofly modchips for the Nintendo Switch.
+IRFHS8342 在不少电子元器件批发商处都能买到（如 Digikey、Farnell、Mouser、Arrow 等），
+它与 Nintendo Switch 的 Picofly 改装芯片使用的是同一款 MOSFET。
 
-## DIY modchip
+## DIY 改装芯片
 
-A DIY modchip uses an existing Raspberry Pi RP2040 devboard. These are readily
-available and cheap, but require more installation work.
+DIY 改装芯片使用现成的 Raspberry Pi RP2040 开发板。这类板子容易买到且便宜，但需要更多
+的安装工作。
 
-### Component list
+### 元件清单
 
-You will need:
+你需要：
 
-* A Raspberry Pi RP2040 devboard. Acceptable ones are:
-  * Raspberry Pi Pico (**Non-W, Non-H!**)
+* 一块 Raspberry Pi RP2040 开发板。可接受的有：
+  * Raspberry Pi Pico（**非 W、非 H 版本！**）
   * Adafruit ItsyBitsy RP2040
   * Seeed XIAO RP2040
   * WaveShare RP2040-Zero
   * WaveShare RP2040-Tiny
   * WaveShare RP2040-One
-* A SPI flash chip, with the following requirements:
-  * Compatible with a 3.3V supply
-  * SPI interface (i.e. no I2C or parallel), 8 pins
-  * Clock frequency of at least 8 MHz
-  * At least 2 Mbit (128 kilobyte) and at most 128 Mbit (16 megabyte) in size.
-  * A package smaller than SOIC/SOP or DIP --- TSSOP, MSOP, WSON, UDFN are OK.
-    BGA or WLCSP are probably too impractical.
-* An Infineon IRFHS8342 MOSFET
-* Thin enamel wire
-* Kapton tape and glue
-* A USB-UART converter
-* An external SPI flash programmer
+* 一颗 SPI 闪存芯片，要求如下：
+  * 兼容 3.3V 供电
+  * SPI 接口（即非 I2C、非并行接口），8 个引脚
+  * 时钟频率至少 8 MHz
+  * 容量至少 2 Mbit（128 KB），至多 128 Mbit（16 MB）
+  * 封装比 SOIC/SOP 或 DIP 更小——TSSOP、MSOP、WSON、UDFN 都可以；
+    BGA 或 WLCSP 大概太不实用。
+* 一颗 Infineon IRFHS8342 MOSFET
+* 细漆包线
+* Kapton 胶带和胶水
+* 一个 USB-UART 转换器
+* 一个外部 SPI 闪存编程器
 
-The IRFHS8342 is available from many wholesale electronics stores (like
-Digikey, Farnell, Mouser, Arrow, ...), and is the same MOSFET as used in the
-Picofly modchips for the Nintendo Switch.
+IRFHS8342 在不少电子元器件批发商处都能买到（如 Digikey、Farnell、Mouser、Arrow 等），
+它与 Nintendo Switch 的 Picofly 改装芯片使用的是同一款 MOSFET。
 
-Two examples of good SPI flash chips are the Winbond W25Q80DVZPIG, and the
-Renesas AT25DF021A-XMHN-T. Do note that these are two random suggestions, it's
-probably more worthwile to look for ones that are cheaper or more readily
-available, in case these are out of stock. Using a SPI EEPROM from the WiFi
-module of a DS (***not** a DSi!*) would also work. DS game cartrige SPI chips
-might work but won't necessarily be large enough.
+两款不错的 SPI 闪存芯片是 Winbond W25Q80DVZPIG 和 Renesas AT25DF021A-XMHN-T。请注意这
+只是两个随机建议；如果它们缺货，去找更便宜或更容易买到的型号可能更划算。使用 DS
+（***不是*** DSi！）WiFi 模块里的 SPI EEPROM 也可以。DS 游戏卡带里的 SPI 芯片或许也能
+用，但容量不一定够。
 
-An FTDI FT2232/FT4232 dongle can be used as both USB-UART converter and
-external SPI flash programmer. Another option is using *another* RP2040/Pico
-devboard and using different firmware for USB-UART and SPI flashing functionality
-([example](https://github.com/stacksmashing/pico-serprog)).
+FTDI FT2232/FT4232 转接器可以同时充当 USB-UART 转换器和外部 SPI 闪存编程器。另一种选择
+是使用*另一块* RP2040/Pico 开发板，并为其刷入同时提供 USB-UART 与 SPI 烧录功能的固件
+（[示例](https://github.com/stacksmashing/pico-serprog)）。
 
-## Next
+## 下一步
 
-Continue to [Compiling and flashing the modchip firmware](./firmware.md).
+继续阅读[编译并烧录改装芯片固件](./firmware.md)。

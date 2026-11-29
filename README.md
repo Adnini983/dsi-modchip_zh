@@ -1,56 +1,45 @@
-# DSi modchip guide
+# DSi 改装芯片指南
 
-This document provides a complete overview on how to *hardmod* your Nintendo
-DSi to run homebrew code using a bootrom exploit.
+本文档完整介绍如何通过 bootrom 漏洞对 Nintendo DSi 进行*硬件改装（hardmod）*，
+从而运行自制软件。
 
-This guide is ***not*** aimed at total beginners. If you only want to run
-custom software on your DSi, I suggest you try [this
-guide](https://dsi.cfw.guide/) first.
+本指南***并非***面向完全的新手。如果你只是想在 DSi 上运行自制软件，建议先试试[这份
+指南](https://dsi.cfw.guide/)。
 
 > [!IMPORTANT]
-> ***READ THIS GUIDE ALL THE WAY THROUGH BEFORE ATTEMPTING ANYTHING.***
+> ***在动手之前，请先把本指南从头到尾读一遍。***
 
 > [!NOTE]
-> As everything is still very much a work in progress, the installation
-> procedure is far from being the smoothest possible. Sorry about that.
+> 由于一切仍处于开发阶段，安装流程远未达到尽可能顺畅的程度，敬请谅解。
 
-## Why would I want this?
+## 为什么需要它？
 
-* Your DSi freezes, crashes, or shows an error screen on boot, but you still
-  want to play games on it.
-* The eMMC NAND of your DSi is corrupted, but you still want to play games on
-  your console.
-* Your DSi can't be modded using the Memory Pit, Stylehax or Flipnote Lenny
-  exploits.
-* You don't want to use Unlaunch, but still want a cold boot exploit.
-* You want to dump the full, unredacted DSi boot ROMs, or want to play around
-  with the DSi hardware at a very early boot stage.
+* 你的 DSi 开机时死机、崩溃或显示错误画面，但你仍想在上面玩游戏。
+* 你的 DSi 的 eMMC NAND 已损坏，但你仍想在上面玩游戏。
+* 你的 DSi 无法使用 Memory Pit、Stylehax 或 Flipnote Lenny 漏洞进行改装。
+* 你不想使用 Unlaunch，但仍想要一个冷启动漏洞。
+* 你想导出完整、未删改的 DSi boot ROM，或者想在极早期的启动阶段折腾 DSi 硬件。
 
-## Why would I **not** want this?
+## 为什么**不**需要它？
 
-* One of the pre-existing exploits (Memory Pit, Stylehax, Flipnote Lenny, Unlaunch)
-  or a flashcart suit all your needs.
-* You don't want to hardmod your DSi.
-* You can't solder --- hardmodding your DSi means you will have to solder.
+* 已有的漏洞（Memory Pit、Stylehax、Flipnote Lenny、Unlaunch）或烧录卡已经满足你的需求。
+* 你不想对 DSi 进行硬件改装。
+* 你不会焊接——硬件改装 DSi 意味着你必须焊接。
 
-## Prerequisites
+## 前置要求
 
-Throughout this guide, you will need to:
+在本指南中，你需要：
 
-* Solder **surface-mount** components. Installing the modchip will require
-  handling tiny SMT components. If you have never soldered using flux and
-  tweezers, please do not attempt to install this modchip.
-* Compile software from source on your computer. This means you will need to
-  have a development environment installed.
+* 焊接**表面贴装**元件。安装改装芯片需要处理微小的 SMT 元件。如果你从未用助焊剂和
+  镊子焊过东西，请不要尝试安装本改装芯片。
+* 在电脑上从源码编译软件。这意味着你需要安装开发环境。
 
 > [!TIP]
-> Once the software is stable, binary releases will be provided so this second
-> requirement can be relaxed.
+> 一旦软件稳定下来，将提供二进制发行版，届时第二项要求即可放宽。
 
-## Installation steps
+## 安装步骤
 
-1. [Obtaining the modchip components](./components.md)
-2. [Compiling and flashing the modchip firmware](./firmware.md)
-3. [Compiling and flashing the payload](./payload.md)
-4. [Installing the modchip](./install.md)
-
+1. [获取改装芯片元件](./components.md)
+2. [编译并烧录改装芯片固件](./firmware.md)
+3. [编译并烧录 payload](./payload.md)
+4. [安装改装芯片](./install.md)

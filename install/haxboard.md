@@ -1,21 +1,20 @@
-# Modchip soldering guide: purpose-built modchip
+# 改装芯片焊接指南：专用型改装芯片
 
-## Preparation
+## 准备工作
 
-1. Cut two 5cm insulated wires from your spool of insulated wire
-2. Strip both ends of both wires
-3. Solder one end of one wire to the `HAX` testpoint of the modchip
-4. Solder one end of *the other wire* to the `GND` testpoint of the modchi
-   * For better results, twist these wires in a twisted pair/"spiral" pattern,
-     without loosing track of which wire is which.
-5. Connect the UART TX pin (part of the SOICbite footprint) and
-   the ground pin next to it to your USB-UART converter.
+1. 从绝缘线轴上剪下两段 5 cm 长的绝缘导线
+2. 剥去两根导线两端的绝缘层
+3. 将其中一根导线的一端焊到改装芯片的 `HAX` 测试点
+4. 将*另一根导线*的一端焊到改装芯片的 `GND` 测试点
+   * 为了获得更好的效果，可以把这两根导线按双绞线/“螺旋”方式绞在一起，但注意不要搞混
+     哪根是哪根。
+5. 将 UART TX 引脚（属于 SOICbite 封装的一部分）以及它旁边的地引脚连接到你的 USB-UART
+   转换器。
 
-## Installation
+## 安装
 
-Install the modchip by inserting it in the WiFi daughterboard connector socket.
+把改装芯片插入 WiFi 子板连接器插座即可完成安装。
 
-## Next
+## 下一步
 
-Return to [soldering the glitching MOSFET](../install.md#soldering-the-glitching-mosfet).
-
+返回[焊接 glitch 控制 MOSFET](../install.md#焊接-glitch-控制-mosfet)。
